@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Base Match makeup finder</title>
+<meta name="description" content="Take a quick skin quiz and get a full face of makeup matched to your skin type, concerns and price range.">
+<meta property="og:title" content="Base Match makeup finder">
+<meta property="og:description" content="A quick quiz that matches a full face of makeup to your skin and your budget.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Drawings of each product. They are reused in the banner and in the results. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold"><stop stop-color="#f3cf9a"/><stop offset="1" stop-color="#c98a4b"/></linearGradient>
+    <linearGradient id="skin"><stop stop-color="#e9b48c"/><stop offset="1" stop-color="#c98760"/></linearGradient>
+    <linearGradient id="milk"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f3d3da"/></linearGradient>
+    <linearGradient id="cherry"><stop stop-color="#e2315c"/><stop offset="1" stop-color="#a50d35"/></linearGradient>
+  </defs>
+  <symbol id="i-primer" viewBox="0 0 76 104">
+    <path d="M14 6h48l-6 70H20z" fill="url(#milk)"/><path d="M50 6h12l-6 70h-9z" fill="#e5aebb"/><path d="M14 6h48l-.6 8H14.600z" fill="#d98fa1"/>
+    <rect x="21" y="76" width="34" height="24" rx="3" fill="url(#cherry)"/><path d="M28 80v16M35 80v16M42 80v16M49 80v16" stroke="#8a0a2b" stroke-width="1.500"/><rect x="27" y="34" width="20" height="4" rx="2" fill="#c4123f"/><rect x="30" y="42" width="14" height="2.500" rx="1" fill="#d98fa1"/>
+  </symbol>
+  <symbol id="i-foundation" viewBox="0 0 76 104">
+    <rect x="25" y="4" width="26" height="30" rx="3" fill="#3b0819"/><rect x="29" y="4" width="4" height="30" fill="#7a3a4e"/><rect x="29" y="34" width="18" height="6" fill="url(#gold)"/>
+    <rect x="12" y="40" width="52" height="60" rx="8" fill="#fbe3d6"/><path d="M16 50h44v42a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z" fill="url(#skin)"/><rect x="19" y="46" width="5" height="46" rx="2.500" fill="#fff" opacity=".55"/><rect x="30" y="66" width="22" height="4" rx="2" fill="#fff"/>
+  </symbol>
+  <symbol id="i-concealer" viewBox="0 0 76 104">
+    <rect x="8" y="42" width="24" height="58" rx="5" fill="#fbe3d6"/><rect x="11" y="50" width="18" height="47" rx="3" fill="url(#skin)"/><rect x="13" y="46" width="3" height="46" rx="1.500" fill="#fff" opacity=".6"/><rect x="13" y="36" width="14" height="6" fill="url(#gold)"/>
+    <rect x="44" y="4" width="24" height="44" rx="4" fill="url(#cherry)"/><rect x="48" y="7" width="4" height="38" rx="2" fill="#ff8fa9"/><rect x="51" y="48" width="10" height="6" fill="url(#gold)"/><rect x="54" y="54" width="4" height="28" fill="#f7dfe4"/><path d="M52 82h8v10q-4 8-8 0z" fill="#d1936c"/>
+  </symbol>
+  <symbol id="i-bronzer" viewBox="0 0 76 104">
+    <circle cx="38" cy="32" r="30" fill="#7a3a24"/><circle cx="38" cy="32" r="25" fill="#cfe3ea"/><path d="M20 44 48 12l10 6-26 34z" fill="#fff" opacity=".7"/>
+    <rect x="30" y="58" width="16" height="6" fill="url(#gold)"/><ellipse cx="38" cy="82" rx="36" ry="20" fill="#5c2817"/><ellipse cx="38" cy="78" rx="36" ry="20" fill="#7a3a24"/><ellipse cx="38" cy="77" rx="30" ry="15.500" fill="#b86b3c"/><path d="M12 72q26-14 52 0M10 79q28-14 56 0M15 86q23-12 46 0" stroke="#d58e5c" stroke-width="2.500" fill="none"/>
+  </symbol>
+  <symbol id="i-blush" viewBox="0 0 76 104">
+    <path d="M8 6 46 2q8 0 9 8l5 46-46 6z" fill="#c98a4b" opacity="0"/><path d="M60 4 40 60l8 4L70 10z" fill="#3b0819"/><path d="M41 56l10 5-3 7-10-5z" fill="url(#gold)"/><path d="M38 62l11 5q4 14-8 24-14-4-16-14 5-9 13-15z" fill="#f29bb0"/><path d="M25 77q5 10 16 14 3-3 5-6-12-3-18-12z" fill="#e2315c"/>
+    <ellipse cx="34" cy="92" rx="32" ry="10" fill="#a50d35"/><ellipse cx="34" cy="89" rx="32" ry="10" fill="#fff"/><ellipse cx="34" cy="88" rx="26" ry="7" fill="#ee5f82"/><path d="M14 87q20-7 40 0" stroke="#f8a0b5" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="i-highlighter" viewBox="0 0 76 104">
+    <path d="M18 40h40v52a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="url(#gold)"/><rect x="23" y="46" width="5" height="46" rx="2.500" fill="#fff" opacity=".6"/><rect x="22" y="33" width="32" height="7" fill="#fff"/><path d="M26 33V16q12-14 24-6v23z" fill="#ffe9c9"/><path d="M42 7q5 0 8 3v23h-8z" fill="#f3cf9a"/>
+    <path d="M64 8l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM10 20l1.500 5 5 1.500-5 1.500L10 33l-1.500-5-5-1.500 5-1.500z" fill="#fff" stroke="#c98a4b" stroke-width="1"/>
+  </symbol>
+  <symbol id="i-spray" viewBox="0 0 76 104">
+    <path d="M22 38q0-8 8-8h22q8 0 8 8v56a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="url(#cherry)"/><rect x="27" y="40" width="5" height="50" rx="2.500" fill="#ff8fa9"/><rect x="34" y="20" width="14" height="10" fill="url(#gold)"/><rect x="29" y="8" width="24" height="13" rx="3" fill="#fff"/><rect x="26" y="12" width="4" height="4" fill="#3b0819"/><rect x="38" y="58" width="16" height="4" rx="2" fill="#fff"/><rect x="38" y="66" width="11" height="3" rx="1.500" fill="#ffc2d0"/>
+    <g fill="#fff" stroke="#e5aebb"><circle cx="18" cy="14" r="2.500"/><circle cx="10" cy="8" r="2"/><circle cx="10" cy="19" r="2.200"/><circle cx="3" cy="13" r="1.600"/><circle cx="3" cy="24" r="1.600"/></g>
+  </symbol>
+</svg>
+
+<header>
+  <nav>
+    <b>Base Match</b>
+    <div><a href="#quiz">Quiz</a><a href="#routine">Your picks</a><a href="#how">How it works</a></div>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>A full face of makeup that suits your skin</h1>
+      <p>Tell us about your skin and your price range. You'll get seven products that work together, and where to buy each one.</p>
+    </div>
+    <svg class="shelf" viewBox="0 0 560 270" role="img" aria-label="Seven drawn makeup products on a shelf">
+      <circle cx="290" cy="150" r="142" fill="#fff" opacity=".28"/>
+      <g fill="#7d1231" opacity=".22"><ellipse cx="82" cy="238" rx="70" ry="8"/><ellipse cx="205" cy="238" rx="75" ry="8"/><ellipse cx="350" cy="238" rx="90" ry="8"/><ellipse cx="490" cy="238" rx="66" ry="8"/></g>
+      <use href="#i-primer" x="2" y="66" width="122" height="172"/>
+      <use href="#i-spray" x="84" y="8" width="166" height="230"/>
+      <use href="#i-foundation" x="196" y="54" width="132" height="186"/>
+      <use href="#i-bronzer" x="306" y="98" width="106" height="142"/>
+      <use href="#i-highlighter" x="386" y="66" width="122" height="174"/>
+      <use href="#i-blush" x="466" y="118" width="90" height="124"/>
+      <rect y="240" width="560" height="30" fill="#c4123f"/><rect y="240" width="560" height="6" fill="#ee5f82"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section>
+    <form id="quiz">
+      <fieldset>
+        <legend>What's your skin type?</legend>
+        <div class="chips">
+          <label><input type="radio" id="s-oily" name="skin" value="oily">Oily</label>
+          <label><input type="radio" id="s-dry" name="skin" value="dry">Dry</label>
+          <label><input type="radio" id="s-combo" name="skin" value="combination">Combination</label>
+          <label><input type="radio" id="s-normal" name="skin" value="normal">Normal</label>
+        </div>
+        <details><summary>Not sure? Try this test</summary><p>Wash your face, put nothing on it, and wait an hour. Shiny all over means oily, tight or flaky means dry, a shiny forehead and nose only means combination, and comfortable means normal.</p></details>
+      </fieldset>
+      <fieldset>
+        <legend>Anything you want to work on? <small>Pick as many as you like</small></legend>
+        <div class="chips">
+          <label><input type="checkbox" id="c-acne" name="concern" value="acne">Acne</label>
+          <label><input type="checkbox" id="c-texture" name="concern" value="texture">Rough or bumpy</label>
+          <label><input type="checkbox" id="c-redness" name="concern" value="redness">Redness</label>
+          <label><input type="checkbox" id="c-pores" name="concern" value="pores">Visible pores</label>
+          <label><input type="checkbox" id="c-spots" name="concern" value="spots">Dark spots</label>
+          <label><input type="checkbox" id="c-circles" name="concern" value="circles">Dark circles</label>
+          <label><input type="checkbox" id="c-sensitive" name="concern" value="sensitive">Sensitive</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>How much coverage?</legend>
+        <div class="chips">
+          <label><input type="radio" id="v-1" name="cover" value="1">Light</label>
+          <label><input type="radio" id="v-2" name="cover" value="2">Medium</label>
+          <label><input type="radio" id="v-3" name="cover" value="3">Full</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>What finish do you like?</legend>
+        <div class="chips">
+          <label><input type="radio" id="f-any" name="finish" value="any">Whatever suits me</label>
+          <label><input type="radio" id="f-matte" name="finish" value="matte">Matte</label>
+          <label><input type="radio" id="f-natural" name="finish" value="natural">Natural</label>
+          <label><input type="radio" id="f-dewy" name="finish" value="dewy">Dewy</label>
+        </div>
+      </fieldset>
+      <fieldset class="wide">
+        <legend>What's your price range?</legend>
+        <div class="chips">
+          <label><input type="radio" id="t-b" name="tier" value="b">Drugstore <small id="span-b"></small></label>
+          <label><input type="radio" id="t-m" name="tier" value="m">Mid-range <small id="span-m"></small></label>
+          <label><input type="radio" id="t-h" name="tier" value="h">High-end <small id="span-h"></small></label>
+          <label><input type="radio" id="t-any" name="tier" value="any">Best match <small>any price</small></label>
+        </div>
+      </fieldset>
+      <div class="go">
+        <button class="main" id="build">Show my full face</button>
+        <button type="button" id="reset">Start over</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="routine" tabindex="-1">
+    <div class="top">
+      <div><h2>Your full face</h2><p id="summary" aria-live="polite"></p></div>
+      <div class="sum"><span>Total <strong id="total"></strong></span><button type="button" id="copy">Copy my list</button></div>
+    </div>
+    <ol id="list"></ol>
+    <p class="note">Listed in the order you put them on. For foundation, concealer, bronzer and blush, choose your shade on the brand's page. Prices checked <span id="checked"></span>, before tax and shipping, and they can change.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="how">
+      <div><h3>Your answers set the score</h3><p>Every product is rated for each skin type. It gains points for helping with your concerns and loses points for missing your coverage or finish.</p></div>
+      <div><h3>The reasons come from the brands</h3><p>Explanations are based on what each brand says about its formula. We haven't tested the products ourselves.</p></div>
+      <div><h3>You get the final say</h3><p>Press Swap to see the next best match for any step. Patch test anything new on a small area first.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Base Match is an independent student project. It isn't connected to the brands shown and doesn't earn money from these links.</p>
+  <p>This is makeup advice, not medical advice. For painful or lasting acne, see a doctor or dermatologist.</p>
+</footer>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
